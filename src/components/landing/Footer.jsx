@@ -80,6 +80,11 @@ export default function Footer() {
                   {t('footer.columns.legal.cookies')}
                 </Link>
               </li>
+              <li>
+                <Link to="/data-deletion" className="text-sm text-slate-500 hover:text-cyan-400 transition-colors">
+                  {t('footer.columns.legal.dataDeletion')}
+                </Link>
+              </li>
             </ul>
           </div>
 
