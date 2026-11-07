@@ -1,12 +1,34 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { HelpCircle, ChevronDown } from "lucide-react";
 
 export default function FAQSection() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const items = t("faq.items", { returnObjects: true });
     const [openIndex, setOpenIndex] = useState(null);
+
+    // FAQPage structured data so Google can show these as rich results
+    useEffect(() => {
+        if (!Array.isArray(items)) return;
+        const script = document.createElement("script");
+        script.type = "application/ld+json";
+        script.id = "faq-schema";
+        script.text = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: items.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: { "@type": "Answer", text: item.answer },
+            })),
+        });
+        document.getElementById("faq-schema")?.remove();
+        document.head.appendChild(script);
+        return () => script.remove();
+        // items is a fresh array on every render; the language is what actually changes it
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [i18n.language]);
 
     return (
         <section id="faq" className="relative py-24 sm:py-32 overflow-hidden bg-[#050a18]">
