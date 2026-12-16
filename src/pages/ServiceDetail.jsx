@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildServiceCatalog } from "@/data/serviceCatalog";
+import { openCalendly } from "@/components/landing/motion";
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -61,7 +62,7 @@ export default function ServiceDetail() {
 
           <Button
             size="lg"
-            onClick={() => window.open("https://calendly.com/agentixvanguard/architecture-audit", "_blank")}
+            onClick={openCalendly}
             className="group px-8 py-6 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-xl"
           >
             <span className="flex items-center gap-2">

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Cloud, Cpu, Zap, ArrowRight, Shield, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { openCalendly } from "@/components/landing/motion";
 
 const containerVariants = {
   hidden: {},
@@ -204,9 +205,7 @@ export default function ProductTiersSection() {
           <p className="text-slate-400 mb-6">{t("productTiers.ctaText")}</p>
           <Button
             size="lg"
-            onClick={() =>
-              window.open("https://calendly.com/agentixvanguard/architecture-audit", "_blank")
-            }
+            onClick={openCalendly}
             className="group px-8 py-6 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-xl shadow-[0_0_40px_rgba(0,229,255,0.2)] transition-all duration-300"
           >
             <span className="flex items-center gap-2">

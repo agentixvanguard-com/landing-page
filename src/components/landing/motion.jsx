@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useScroll, animate } from "framer-motion";
 import { track } from "@/lib/analytics";
 
-export const CALENDLY_URL = "https://calendly.com/agentixvanguard/architecture-audit";
+export const CALENDLY_URL = "https://calendly.com/admin-agentixvanguard/30min";
 export const openCalendly = () => {
   track("schedule_click");
   window.open(CALENDLY_URL, "_blank");
